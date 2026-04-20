@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TWX CS SCRIMS</title>
+    <style>
+        /* Modern Cyber Gaming Palette */
+        :root { 
+            --primary: #6200ea; /* Deep Purple */
+            --accent: #00f2ff;  /* Neon Cyan */
+            --bg: #05050a;      /* Near Black */
+            --surface: #121225; /* Dark Navy */
+            --success: #00ff88; 
+        }
+
+        body { 
+            background: radial-gradient(circle at top, #1a1a3a, var(--bg));
+            color: white; 
+            font-family: 'Poppins', 'Segoe UI', sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            padding: 20px; 
+            margin: 0; 
+            min-height: 100vh;
+        }
+
+        .container { 
+            width: 100%; 
+            max-width: 400px; 
+            background: rgba(18, 18, 37, 0.8); 
+            border: 1px solid rgba(0, 242, 255, 0.3); 
+            padding: 25px; 
+            border-radius: 24px; 
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(98, 0, 234, 0.2); 
+            backdrop-filter: blur(15px); 
+        }
+
+        h2 { 
+            text-align: center; 
+            color: white; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px var(--accent);
+            font-size: 22px;
+        }
+        
+        .match-badge { 
+            background: linear-gradient(135deg, var(--primary), #311b92); 
+            color: white; 
+            text-align: center; 
+            padding: 15px; 
+            border-radius: 15px; 
+            margin-bottom: 25px; 
+            font-weight: bold; 
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .fee-info { 
+            font-size: 20px; 
+            display: block; 
+            margin-top: 5px; 
+            color: var(--accent);
+        }
+
+        .payment-section { 
+            background: rgba(255, 255, 255, 0.03); 
+            padding: 20px; 
+            border-radius: 18px; 
+            text-align: center; 
+            margin-bottom: 25px; 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+
+        .qr-box { 
+            width: 180px; 
+            height: 180px; 
+            background: white; 
+            margin: 15px auto; 
+            border-radius: 12px; 
+            padding: 10px;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+        }
+        .qr-box img { width: 100%; height: 100%; }
+
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 8px; font-size: 13px; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+        
+        input { 
+            width: 100%; 
+            padding: 14px; 
+            background: rgba(0, 0, 0, 0.3); 
+            border: 1px solid #333; 
+            border-radius: 10px; 
+            color: white; 
+            box-sizing: border-box; 
+            font-size: 15px; 
+            outline: none; 
+            transition: all 0.3s; 
+        }
+        input:focus { 
+            border-color: var(--accent); 
+            background: rgba(0, 242, 255, 0.05);
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
+        }
+
+        .btn-join { 
+            width: 100%; 
+            padding: 18px; 
+            background: linear-gradient(45deg, var(--primary), #b388ff); 
+            border: none; 
+            border-radius: 12px; 
+            color: white; 
+            font-weight: bold; 
+            font-size: 16px; 
+            cursor: pointer; 
+            margin-top: 10px; 
+            transition: 0.4s; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 20px rgba(98, 0, 234, 0.4);
+        }
+        .btn-join:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 6px 25px rgba(0, 242, 255, 0.4);
+            filter: brightness(1.1);
+        }
+        
+        .footer-text { font-size: 11px; color: #666; text-align: center; margin-top: 20px; }
+
+        /* Custom Modern Alert */
+        #customAlert {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+        .alert-content {
+            background: var(--surface); 
+            border: 1px solid var(--accent); 
+            border-radius: 24px;
+            padding: 40px 30px; 
+            width: 85%; 
+            max-width: 340px; 
+            text-align: center;
+            transform: translateY(20px); 
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+        }
+        .alert-content.show { transform: translateY(0); opacity: 1; }
+        .alert-icon { font-size: 60px; margin-bottom: 20px; display: block; filter: drop-shadow(0 0 10px var(--success)); }
+        .alert-title { color: white; font-size: 24px; font-weight: bold; margin-bottom: 12px; }
+        .alert-msg { color: #aaa; font-size: 15px; margin-bottom: 25px; line-height: 1.5; }
+        .alert-btn {
+            background: var(--accent); 
+            color: #000; 
+            border: none; 
+            padding: 12px 40px;
+            border-radius: 10px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: 0.3s;
+        }
+        .alert-btn:hover { background: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>TWX CS SCRIMS</h2>
+    
+    <div class="match-badge">
+        <span id="displayMatch">match name</span>
+        <div class="fee-info" id="displayFee">Fee: ₹0</div>
+        <div style="font-size: 12px; color: rgba(255,255,255,0.7);" id="displayTime">Time: --:--</div>
+    </div>
+
+    <div class="payment-section">
+        <p style="margin: 0 0 12px; font-weight: bold; color: var(--accent); font-size: 14px; letter-spacing: 1px;">PAYMENT QR</p>
+        <div class="qr-box">
+            <img id="autoQR" src="" alt="QR Code">
+        </div>
+        <p style="font-size: 12px; margin-top: 10px; color: #888;">UPI ID: <br><span style="color: #ccc;">badri05@fam</span></p>
+    </div>
+
+    <form id="registrationForm">
+        <div class="form-group">
+            <label>Free Fire Name </label>
+            <input type="text" id="playerName" placeholder="Free Fire Name" required>
+        </div>
+        <div class="form-group">
+            <label>Winning UPI ID</label>
+            <input type="text" id="playerUID" placeholder="username@upi" required>
+        </div>
+        <div class="form-group">
+            <label>WhatsApp Number</label>
+            <input type="tel" id="playerWA" placeholder="For Room Details" required>
+        </div>
+        <div class="form-group">
+            <label>Transaction ID (UTR)</label>
+            <input type="text" id="playerUTR" placeholder="12 Digit Number" required>
+        </div>
+        <button type="submit" id="submitBtn" class="btn-join">Confirm Registration</button>
+    </form>
+    
+    <p class="footer-text">Verified by SecurePay System</p>
+</div>
+
+<div id="customAlert">
+    <div class="alert-content" id="alertBox">
+        <span class="alert-icon" id="alertIcon">💠</span>
+        <div class="alert-title" id="alertTitle">Success!</div>
+        <div class="alert-msg" id="alertMsg">Registration complete.</div>
+        <button class="alert-btn" onclick="closeAlert()">Done</button>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+        apiKey: "AIzaSyCGiViirGdL1_WJvWwz7aw12g6tdFoOIYg",
+        authDomain: "twx-cs-scrims.firebaseapp.com",
+        databaseURL: "https://twx-cs-scrims-default-rtdb.firebaseio.com",
+        projectId: "twx-cs-scrims",
+        storageBucket: "twx-cs-scrims.firebasestorage.app",
+        messagingSenderId: "858400794940",
+        appId: "1:858400794940:web:23a49ae10fb1105a4f5639",
+        measurementId: "G-K4XCE9GM9P"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const matchName = urlParams.get('match') || "match name";
+    const matchPrice = urlParams.get('price') || "10";
+    const matchTime = urlParams.get('time') || "09:00 PM";
+
+    const upiID = "badri05@fam";
+    const upiString = `upi://pay?pa=${upiID}&pn=TigerTournament&am=${matchPrice}&cu=INR`;
+    document.getElementById('autoQR').src = `https://quickchart.io/qr?text=${encodeURIComponent(upiString)}&size=200&margin=1`;
+    document.getElementById('displayMatch').innerText = matchName;
+    document.getElementById('displayFee').innerText = "Fee: ₹" + matchPrice;
+    document.getElementById('displayTime').innerText = "Time: " + matchTime;
+
+    window.showAlert = (title, msg, type) => {
+        const modal = document.getElementById('customAlert');
+        const box = document.getElementById('alertBox');
+        document.getElementById('alertTitle').innerText = title;
+        document.getElementById('alertMsg').innerText = msg;
+        document.getElementById('alertIcon').innerText = type === 'success' ? '✅' : '❌';
+        
+        modal.style.display = 'flex';
+        setTimeout(() => box.classList.add('show'), 10);
+    };
+
+    window.closeAlert = () => {
+        document.getElementById('alertBox').classList.remove('show');
+        setTimeout(() => { document.getElementById('customAlert').style.display = 'none'; }, 400);
+    };
+
+    const regForm = document.getElementById('registrationForm');
+    regForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        btn.innerText = "Encrypting...";
+        btn.disabled = true;
+
+        const entryData = {
+            name: document.getElementById('playerName').value,
+            uid: document.getElementById('playerUID').value,
+            whatsapp: document.getElementById('playerWA').value,
+            utr: document.getElementById('playerUTR').value,
+            match: matchName,
+            price: matchPrice,
+            time: matchTime,
+            timestamp: Date.now()
+        };
+
+        try {
+            const entriesRef = ref(db, 'Tournament_Entries');
+            await set(push(entriesRef), entryData);
+            showAlert("REGISTRATION SUCCESS!", "Aapki entry secure ho gayi hai. Details WhatsApp par bhej di jayengi.", "success");
+            btn.innerText = "ENTRY CONFIRMED";
+            regForm.reset();
+        } catch (error) {
+            showAlert("FAILED!", error.message, "error");
+            btn.innerText = "Confirm Registration";
+            btn.disabled = false;
+        }
+    };
+</script>
+
+</body>
+</html>
